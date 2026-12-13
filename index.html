@@ -60,7 +60,7 @@ async function drawPage(p){const seen=new Set();const box=$('#mp-lines');if(!box
  const jz=$('#mp-juz');if(jz)jz.textContent='الجزء '+num(d.j||1);
  const first=(d.l.find(l=>l.length)||[])[0];const sn=first?Number(first[0].split(':')[0]):0;const snEl=$('#mp-sname');if(snEl&&surahs[sn-1])snEl.textContent=surahs[sn-1][1];
  fitLines(box,fam);}
-function fitLines(box,fam){const avail=box.clientWidth||Math.min(360,window.innerWidth-64);const rect=box.getBoundingClientRect();const availH=Math.max(180,(window.innerHeight||700)-rect.top-96);const byH=availH/15/1.6;const base=avail/QCF_K>byH?Math.max(byH,avail/QCF_K*0.86):avail/QCF_K;const els=[...box.querySelectorAll('.mp-line')];
+function fitLines(box,fam){const sheet=box.closest('.mp-sheet');const st=sheet?sheet.getBoundingClientRect().top:0;const availH=Math.max(220,(window.innerHeight||700)-st-86);if(sheet)sheet.style.maxHeight=availH+'px';const avail=box.clientWidth||Math.min(360,window.innerWidth-64);const byH=availH/15/1.6;const base=Math.max(14,Math.min(avail/QCF_K,byH));const els=[...box.querySelectorAll('.mp-line')];
  els.forEach(el=>{el.style.fontFamily="'"+fam+"'";el.style.fontSize=base.toFixed(2)+'px';});
  els.forEach(el=>{const w=el.scrollWidth;if(w>0&&w<avail-1)el.style.fontSize=(base*avail/w).toFixed(2)+'px';});}
 const mushafPage=(d)=>{const p=pageOf(currentPart)+Number(d);if(p>=1&&p<=604)location.hash='#page/'+p};
