@@ -1,7 +1,6 @@
 /* إيلاف — service worker (phase 1) */
-const VERSION = 'elaf-v1-2026-12-13';
-const CORE = ['./', './index.html', './2-index.html', './manifest.json',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+const VERSION = 'elaf-v2-2026-12-13';
+const CORE = ['./', './index.html', './2-index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
