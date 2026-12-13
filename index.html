@@ -9,6 +9,7 @@ add('link',{rel:'manifest',href:'./manifest.json'});
 add('meta',{name:'theme-color',content:'#123D32'});
 add('meta',{name:'description',content:'إيلاف: منصة إسلامية عربية للقرآن الكريم والتلاوة والبحث والأذكار والحديث ومواقيت الصلاة.'});
 add('link',{rel:'icon',type:'image/svg+xml',href:'./icon.svg'});
+add('link',{rel:'apple-touch-icon',href:'./icon.svg'});
 add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});
 add('meta',{name:'apple-mobile-web-app-title',content:'إيلاف'});
 add('meta',{name:'mobile-web-app-capable',content:'yes'});
@@ -22,7 +23,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const nf=new Intl.NumberFormat('ar-EG',{useGrouping:false}), num=x=>nf.format(x);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('quran:'+k))??d}catch{return d}};
 const set=(k,v)=>{try{localStorage.setItem('quran:'+k,JSON.stringify(v));return true}catch{return false}};
-const RECITERS=[['ar.alafasy','مشاري راشد العفاسي','v'],['ar.husary','محمود خليل الحصري','v'],['ar.minshawi','محمد صديق المنشاوي','v'],['ar.abdulsamad','عبد الباسط عبد الصمد','v'],['ar.mahermuaiqly','ماهر المعيقلي','v'],['ar.abdurrahmaansudais','عبد الرحمن السديس','v'],['ar.shaatree','أبو بكر الشاطري','v'],['ar.ahmedajamy','أحمد بن علي العجمي','v'],['ar.hanirifai','هاني الرفاعي','v'],['ar.hudhaify','علي الحذيفي','v'],['ar.muhammadjibreel','محمد جبريل','v'],['ar.saoodshuraym','سعود الشريم','v'],['ar.ibrahimakhbar','إبراهيم الأخضر','v'],['ar.muhammadayyoub','محمد أيوب','v'],['ar.abdullahbasfar','عبد الله بصفر','v'],['ar.aymanswoaid','أيمن سويد','v'],['ar.muhammadalluhaidan','محمد اللحيدان','s'],['https://server6.mp3quran.net/abkr/','إدريس أبكر','m'],['ar.yasseraldossari','ياسر الدوسري','s'],['ar.nasseralqatami','ناصر القطامي','s'],['ar.khalidaljalil','خالد الجليل','s']];
+const RECITERS=[['ar.alafasy','مشاري راشد العفاسي','v'],['ar.husary','محمود خليل الحصري','v'],['ar.minshawi','محمد صديق المنشاوي','v'],['ar.abdulsamad','عبد الباسط عبد الصمد','v'],['ar.mahermuaiqly','ماهر المعيقلي','v'],['ar.abdurrahmaansudais','عبد الرحمن السديس','v'],['ar.shaatree','أبو بكر الشاطري','v'],['ar.ahmedajamy','أحمد بن علي العجمي','v'],['ar.hanirifai','هاني الرفاعي','v'],['ar.hudhaify','علي الحذيفي','v'],['ar.muhammadjibreel','محمد جبريل','v'],['ar.saoodshuraym','سعود الشريم','v'],['ar.ibrahimakhbar','إبراهيم الأخضر','v'],['ar.muhammadayyoub','محمد أيوب','v'],['ar.abdullahbasfar','عبد الله بصفر','v'],['ar.aymanswoaid','أيمن سويد','v'],['ar.muhammadalluhaidan','محمد اللحيدان','s'],['https://cdn.mp3quran.net/audio/idrees-abkar/r1/','إدريس أبكر','m'],['ar.yasseraldossari','ياسر الدوسري','s'],['ar.nasseralqatami','ناصر القطامي','s'],['ar.khalidaljalil','خالد الجليل','s']];
 const reciter=()=>{const r=get('reciter','ar.alafasy');return RECITERS.some(x=>x[0]===r)?r:'ar.alafasy'};
 const reciterName=()=>RECITERS.find(x=>x[0]===reciter())[1];
 const reciterKind=()=>RECITERS.find(x=>x[0]===reciter())[2];
