@@ -125,7 +125,7 @@ view.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
  if(act==='ward'&&pair)addWard(n);
  if(act==='image'&&pair)openCard(pair);
  if(act==='tafsir'&&pair)openTafsir(pair[0],pair[1]);
- if(act==='reciter-dialog')openReciterDialog();
+ if(act==='pg:-1'||act==='pg:1'){const np=pageOf(currentPart)+Number(act.slice(3));if(np>=1&&np<=604)location.hash='#page/'+np;return;} if(act==='reciter-dialog')openReciterDialog();
  if(act==='ay-close')closeAyBar();
  if(act==='save'&&pair){const a=get('saved',[]), on=a.includes(n);if(!set('saved',on?a.filter(x=>x!==n):[n,...a]))return toast('تعذّر الحفظ على هذا المتصفح.');$('#v'+pair[1][1])?.classList.toggle('is-saved',!on);if(route==='saved')saved();else b.textContent=on?'حفظ الآية':'إلغاء الحفظ';toast(on?'أُزيلت من المحفوظات.':'تم حفظ الآية.');}
  if(act==='copy'&&pair){try{await navigator.clipboard.writeText(pair[1][3]+' ﴿'+pair[0][1]+': '+num(pair[1][1])+'﴾');toast('تم نسخ الآية.');}catch{toast('تعذّر النسخ التلقائي. يمكنك تحديد نص الآية ونسخه.');}}
