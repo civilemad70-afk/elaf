@@ -44,7 +44,8 @@ function shapePage(j){const vs=(j&&j.verses)||[];const l={};let juz=1;for(const 
 async function pageData(p){if(mpMem.has(p))return mpMem.get(p);const key=API_PAGE+p+'?words=true&word_fields=text_uthmani,code_v2,line_number&per_page=all';
  try{const c=await caches.open('elaf-mushaf');let r=await c.match(key);if(!r){r=await fetch(key);if(!r.ok)throw new Error('http '+r.status);c.put(key,r.clone());}
  const d=shapePage(await r.json());mpMem.set(p,d);return d;}catch(e){return null;}}
-async function pageFont(p){const fam='QCF'+p;if(document.fonts.check('12px '+fam))return fam;
+const loadedFams=new Set();
+async function pageFont(p){const fam='QCF'+p;if(loadedFams.has(fam))return fam;loadedFams.add(fam);
  try{const url=PAGE_FONT+p+'.woff2',c=await caches.open('elaf-fonts');let r=await c.match(url);if(!r){r=await fetch(url);if(r.ok)c.put(url,r.clone());}
  const buf=await r.arrayBuffer();const f=new FontFace(fam,buf);await f.load();document.fonts.add(f);}catch(e){}
  return fam;}
