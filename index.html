@@ -3,7 +3,7 @@
 <script type="text/plain" id="app-src">
 'use strict';
 (()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap';document.head.append(l);})();
-const $=s=>document.querySelector(s), view=$('#view'), nav=$('#nav'), audio=$('#audio');
+const $=s=>document.querySelector(s), view=$('#view'), nav=$('#nav'), audio=$('#audio');audio.preload='metadata';
 function bootMeta(){const add=(t,a)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);document.head.append(e);return e};
 add('link',{rel:'manifest',href:'./manifest.json'});
 add('meta',{name:'theme-color',content:'#123D32'});
