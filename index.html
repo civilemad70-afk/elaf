@@ -181,14 +181,14 @@ let AMIRI_B64=null;
 async function amiriDataUrl(){if(AMIRI_B64)return AMIRI_B64;try{const css=await (await fetch('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap')).text();const m=css.match(/url\((https:[^)]+\.woff2)\)/);if(!m)return null;const r=await fetch(m[1]);const u=new Uint8Array(await r.arrayBuffer());let str='';for(let i=0;i<u.length;i++)str+=String.fromCharCode(u[i]);AMIRI_B64='data:font/woff2;base64,'+btoa(str);return AMIRI_B64;}catch(e){return null;}}
 async function ayahImage(lines,fs,color,W){const font=await amiriDataUrl();if(!font)return null;const lh=Math.round(fs*1.55),H=lines.length*lh+Math.round(fs*0.5);const esc2=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><style>@font-face{font-family:AQ;src:url('+font+") format('woff2')}text{font-family:AQ;font-size:"+fs+'px;fill:'+color+';direction:rtl}</style>'+lines.map((l,i)=>'<text x="'+(W/2)+'" y="'+Math.round(fs*1.15+i*lh)+'" text-anchor="middle">'+esc2(l)+'</text>').join('')+'</svg>';
- const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);try{await img.decode();}catch(e){return null;}return img;}
+ const img=new Image();const ok=await new Promise(res=>{img.onload=()=>res(true);img.onerror=()=>res(false);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);setTimeout(()=>res(img.complete&&img.naturalWidth>0),4000);});return ok?img:null;}
 async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52px "Amiri Quran"'),document.fonts.load('600 46px "Amiri Quran"'),document.fonts.load('400 30px Tajawal'),document.fonts.load('600 34px Tajawal')]);}catch(e){}
  const tf=await tafsirOf(s[0],a[1]);const W=1080,pad=72;const c=document.createElement('canvas'),x=c.getContext('2d');
  x.direction='rtl';x.textAlign='center';
  x.font='600 74px "Amiri Quran",Amiri,serif';const ayLines=wrapText(x,a[3],W-pad*2-20);
  x.font='400 30px Tajawal,system-ui,sans-serif';const tfLines=tf?wrapText(x,tf,W-pad*2-56):[];
  const hAy=Math.round(ayLines.length*74*1.55)+30, hTf=tfLines.length*50;
- const H=250+hAy+60+(tfLines.length?120+hTf+60:0)+120;
+ const H=250+hAy+90+(tfLines.length?120+hTf+60:0)+120;
  c.width=W;c.height=H;
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FBF5E6');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='#C5A46D';x.lineWidth=4;x.beginPath();x.roundRect(26,26,W-52,H-52,18);x.stroke();
