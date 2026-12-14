@@ -131,8 +131,9 @@ function fitLines(box,fam){
  const headH=headEl?headEl.getBoundingClientRect().height:18;
  const footH=footEl?footEl.getBoundingClientRect().height:18;
  const padV=Math.max(10,Math.round(h*0.04));
- const availH=Math.max(80,h-56-2*padV-2);
- box.style.paddingTop=padV+'px';box.style.paddingBottom=padV+'px';box.style.boxSizing='border-box';
+ box.style.paddingTop=padV+'px';box.style.paddingBottom=padV+'px';box.style.boxSizing='border-box';box.style.justifyContent='flex-start';box.style.overflow='hidden';
+ const boxH=box.clientHeight||Math.round(h*0.8);
+ const availH=Math.max(80,boxH-2*padV-2);
  const innerW=Math.max(80,(box.clientWidth||w)-4);
  const LH_K=1.30;
  const measure=()=>{let mx=0;els.forEach(el=>{try{const rg=document.createRange();rg.selectNodeContents(el);const rw=rg.getBoundingClientRect().width;if(rw>mx)mx=rw;}catch(e){}});return mx;};
