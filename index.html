@@ -122,7 +122,8 @@ function fitLines(box,fam){
  const contW=(fig&&fig.parentElement)?fig.parentElement.clientWidth:maxW;
  const w=Math.max(200,Math.min(maxW,window.innerWidth-16));
  const h=Math.max(240,Math.min(pageH,Math.round(w/RATIO*1.35)));
- if(fig){const wrap=fig.parentElement;if(wrap){wrap.style.width='100vw';wrap.style.marginInline='0';wrap.style.paddingInline='0';wrap.style.maxWidth='none';}fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
+ if(fig){fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';fig.style.position='relative';fig.style.left='0px';
+  const cur=fig.getBoundingClientRect().left;const want=Math.max(0,Math.round((window.innerWidth-w)/2));fig.style.left=Math.round(want-cur)+'px';}
  if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
  const headEl=sheet?sheet.querySelector('.mp-head'):null;
  const footEl=sheet?sheet.querySelector('.mp-foot'):null;
