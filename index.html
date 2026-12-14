@@ -38,17 +38,6 @@
 @keyframes mpIn{from{opacity:.25;transform:translateX(22px)}to{opacity:1;transform:none}}
 .sec-h{font-size:1.05rem;color:var(--ink);margin:16px 0 8px;padding-inline-start:10px;border-inline-start:4px solid var(--gold)}
 .mp-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.mp-route main.shell{padding:0!important}
-.mp-route .pgwrap{padding:0!important;margin:0!important}
-.mp-route .mushaf-page{position:relative!important;margin:0!important;padding:0!important}
-.mp-route .mp-topbar{margin:0!important;height:40px}
-.mp-route .mp-arrow{top:50%!important}
-.mp-route .mp-foot{padding-top:2px!important;margin-top:0!important}
-.mp-route .mp-topbar{height:28px!important}
-.mp-route .mp-topbar .jump{gap:4px!important;margin:0!important}
-.mp-route .mp-topbar select,.mp-route .mp-topbar input,.mp-route .mp-topbar .btn{min-height:26px!important;height:26px!important;padding:0 6px!important;font-size:.72rem!important;line-height:26px!important}
-.mp-route .mp-topbar .mp-count{font-size:.7rem!important}
-.mp-route .mp-topbar .mp-src{font-size:.55rem!important}
 </style>
 <script type="text/plain" id="app-src">
 'use strict';
@@ -671,3 +660,17 @@ h=h.replace('</style>',EXTRA+'</style>');
 document.open();document.write(h);document.close();
 }catch{document.querySelector('p').firstChild.textContent='تعذّر تحميل التحديث. افتح النسخة الأساسية: ';}})();
 </script></html>
+<style>
+.mp-route main.shell{padding:0!important}
+.mp-route .pgwrap{padding:0!important;margin:0!important}
+.mp-route .mushaf-page{position:relative!important;margin:0!important;padding:0!important}
+.mp-route .mp-topbar{margin:0!important;height:40px}
+.mp-route .mp-arrow{top:50%!important}
+.mp-route .mp-foot{padding-top:2px!important;margin-top:0!important}
+.mp-route .mp-topbar{height:28px!important}
+.mp-route .mp-topbar .jump{gap:4px!important;margin:0!important}
+.mp-route .mp-topbar select,.mp-route .mp-topbar input,.mp-route .mp-topbar .btn{min-height:26px!important;height:26px!important;padding:0 6px!important;font-size:.72rem!important;line-height:26px!important}
+.mp-route .mp-topbar .mp-count{font-size:.7rem!important}
+.mp-route .mp-topbar .mp-src{font-size:.55rem!important}
+
+</style>
