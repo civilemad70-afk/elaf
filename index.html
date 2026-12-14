@@ -173,7 +173,7 @@ function goldBand(x,cx,cy,w,h){x.save();x.fillStyle='rgba(197,164,109,.14)';x.st
  const tile=92,n=Math.max(2,Math.floor(w/tile)),sx=cx-w/2+((w-n*tile)/2);x.lineWidth=2.5;
  for(let i=0;i<n;i++){const bx=sx+i*tile;x.beginPath();x.moveTo(bx+10,cy+h/2-8);x.quadraticCurveTo(bx+tile/2,cy-h/2+8,bx+tile-10,cy+h/2-8);x.stroke();x.beginPath();x.arc(bx+tile/2,cy+h/2-20,4.5,0,Math.PI*2);x.fillStyle='#C5A46D';x.fill();}
  x.restore();}
-async function buildCard(s,a){await document.fonts.load('46px Amiri');await document.fonts.load('600 30px Tajawal').catch(()=>{});
+async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52px "Amiri Quran"'),document.fonts.load('600 46px "Amiri Quran"'),document.fonts.load('400 30px Tajawal'),document.fonts.load('600 34px Tajawal')]);}catch(e){}
  const tf=await tafsirOf(s[0],a[1]);const W=1080,pad=64;const c=document.createElement('canvas'),x=c.getContext('2d');
  x.direction='rtl';x.textAlign='center';
  x.font='600 52px "Amiri Quran",Amiri,serif';const ayLines=wrapText(x,a[3],W-pad*2-40);
