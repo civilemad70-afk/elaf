@@ -190,7 +190,7 @@ async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52
  x.fillStyle='#FBF5E6';x.beginPath();x.roundRect(W/2-tw/2-34,120-44,tw+68,88,16);x.fill();x.strokeStyle='#C5A46D';x.lineWidth=2;x.stroke();
  x.fillStyle='#123D32';x.textBaseline='middle';x.fillText(sname,W/2,124);
  // ayah
- x.textBaseline='alphabetic';x.font='500 52px "Amiri Quran",Amiri,serif';x.fillStyle='#17231D';
+ x.textBaseline='alphabetic';x.font='500 52px "Amiri Quran",Amiri,serif';x.fillStyle='#17231D';x.textAlign='center';x.direction='rtl';
  let y=300;ayLines.forEach((ln,i)=>{x.fillText(ln,W/2,y+i*88,W-pad*2-30);});
  const lastY=y+(ayLines.length-1)*88;
  x.font='600 34px Tajawal,system-ui,sans-serif';x.fillStyle='#8a6f3c';x.fillText('﴿'+num(a[1])+'﴾',W/2,lastY+58);
