@@ -25,6 +25,8 @@
 .cal-ev{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
 .mp-route header.mast,.mp-route .hero{display:none!important}
 .mp-route .pgwrap .mushaf-page{padding:2px 0 4px}
+.mp-route main.shell{padding-inline:0!important}
+.mp-route .pgwrap{width:100%!important;max-width:none!important}
 .mp-route main{padding-top:2px}
 .mp-topbar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:2px 0 5px;flex-wrap:nowrap}
 .mp-count{font-size:.78rem;color:var(--muted);font-weight:700;white-space:nowrap}
@@ -119,7 +121,7 @@ function fitLines(box,fam){
  const maxW=Math.min(window.innerWidth-16,760);
  const w=Math.max(200,Math.min(maxW,availH*RATIO));
  const h=Math.round(w/RATIO);
- if(fig){const wrap=fig.parentElement;if(wrap){wrap.style.width='100vw';wrap.style.marginInline='calc(50% - 50vw)';wrap.style.paddingInline='0';wrap.style.maxWidth='none';}fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
+ if(fig){fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
  if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
  const measure=()=>{let mx=0;els.forEach(el=>{try{const rg=document.createRange();rg.selectNodeContents(el);const rw=rg.getBoundingClientRect().width;if(rw>mx)mx=rw;}catch(e){}});return mx;};
  els.forEach(el=>{el.style.fontFamily="'"+fam+"'";el.style.fontSize='10px';el.style.lineHeight='1';});
