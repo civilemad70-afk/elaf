@@ -1,5 +1,5 @@
 /* إيلاف — service worker (phase 1) */
-const VERSION = 'elaf-v5-2026-12-14';
+const VERSION = 'elaf-v7-2026-12-14';
 const CORE = ['./', './index.html', './2-index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './icon-48.png'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req,{cache:'no-store'});
         const c = await caches.open(VERSION);
         c.put('./index.html', res.clone());
         return res;
@@ -44,7 +44,7 @@ self.addEventListener('fetch', e => {
     const hit = await c.match(req, { ignoreSearch: true });
     if (hit) return hit;
     try {
-      const res = await fetch(req);
+      const res = await fetch(req,{cache:'no-store'});
       if (res && res.ok) c.put(req, res.clone());
       return res;
     } catch (err) {
