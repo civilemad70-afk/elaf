@@ -1,5 +1,29 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إيلاف | القرآن الكريم</title>
 <p>جارٍ فتح إيلاف… <a href="./2-index.html">النسخة الأساسية</a></p>
+<style>
+.qb{display:flex;flex-direction:column;align-items:center;gap:12px}
+.qb-dial{position:relative;width:min(72vw,270px);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--panel),var(--wash));box-shadow:var(--shadow)}
+.qb-needle{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .25s ease-out}
+.qb-needle i{position:absolute;left:50%;top:9%;margin-left:-9px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:56px solid var(--green)}
+.qb-k{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.7rem;line-height:1}
+.qb-card{position:absolute;font-weight:700;color:var(--muted);font-size:.8rem}
+.qb-card.n{top:6px;left:50%;transform:translateX(-50%)}
+.qb-card.s{bottom:6px;left:50%;transform:translateX(-50%)}
+.qb-card.e{right:9px;top:50%;transform:translateY(-50%)}
+.qb-card.w{left:9px;top:50%;transform:translateY(-50%)}
+.qb-deg{font-weight:700;color:var(--ink);text-align:center}
+.lib-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.lib-card{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:inherit}
+.lib-card b{color:var(--ink)}.lib-card span{color:var(--muted);font-size:.85rem;line-height:1.6}
+.lib-tag{align-self:flex-start;font-size:.7rem;padding:2px 8px;border-radius:999px;background:var(--wash);color:var(--ink)}
+.cal-today{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.cal-big{font-size:1.9rem;font-weight:800;color:var(--ink)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cal-grid div{text-align:center;padding:7px 0;border-radius:8px;font-size:.85rem;background:var(--wash)}
+.cal-grid .h{background:none;font-weight:700;color:var(--muted);font-size:.72rem}
+.cal-grid .today{background:var(--green);color:#fff;font-weight:800}
+.cal-ev{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+</style>
 <script type="text/plain" id="app-src">
 'use strict';
 (()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap';document.head.append(l);})();
@@ -110,13 +134,78 @@ const phrases=['سبحان الله','الحمد لله','الله أكبر','ل
 function tasbih(){const p=get('phrase',0),tg=tasbihTarget();view.innerHTML=heading('المسبحة','عداد شخصي محفوظ على جهازك')+`<section class="panel count"><label for="phrase">اختر الذكر</label><br><select id="phrase">${phrases.map((v,i)=>`<option value="${i}"${p===i?' selected':''}>${v}</option>`).join('')}</select><div class="target-row"><label for="tasbih-target">الهدف</label><select id="tasbih-target">${TARGETS.map(t=>`<option value="${t}"${tg===t?' selected':''}>${num(t)}</option>`).join('')}</select></div><div class="ring-wrap"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-bg" cx="100" cy="100" r="86"></circle><circle class="ring-fg" id="ring" cx="100" cy="100" r="86"></circle></svg><button class="large-counter" type="button" data-act="count:1" aria-label="أضف تسبيحة" id="counter"></button></div><p id="round" role="status"></p><div class="options" style="justify-content:center">${btn('ناقص واحد','count:-1')}${btn('تصفير','reset')}</div></section>`;$('#phrase').onchange=e=>{set('phrase',Number(e.target.value));countView()};$('#tasbih-target').onchange=e=>{set('tasbihTarget',Number(e.target.value));countView()};countView();}
 function countView(){const n=get('count'+get('phrase',0),0),tg=tasbihTarget(),el=$('#counter'),ring=$('#ring');if(!el||!ring)return;el.textContent=num(n);el.setAttribute('aria-label','أضف تسبيحة، العدد '+num(n)+' من '+num(tg));const pct=Math.min(1,n/tg),C=2*Math.PI*86;ring.style.strokeDasharray=String(C);ring.style.strokeDashoffset=String(C*(1-pct));const wrap=el.parentElement;if(wrap)wrap.classList.toggle('is-full',n>=tg);$('#round').innerHTML=n>=tg?`<b>تمّ العدد ✓</b> · ${num(n)} من ${num(tg)}`:`باقي ${num(Math.max(0,tg-n))} · ${num(n)} من ${num(tg)}`;}
 function more(){view.innerHTML=heading('المزيد')+`<section class="panel"><h2>إعدادات القراءة</h2><p class="note">اختار المظهر والقارئ والورد المناسبين ليك.</p><label for="theme-mode">المظهر</label> <select id="theme-mode"><option value="auto">تلقائي حسب الجهاز</option><option value="light">فاتح</option><option value="dark">داكن</option></select><br><label for="reciter-mode">القارئ (الشيخ)</label> <select id="reciter-mode">${reciterOptions()}</select><form id="ward-form" class="jump"><label for="ward-target">آيات الورد يوميًا</label><input id="ward-target" type="number" min="0" max="6236" value="${Number(get('wardTarget',0))||0}" required><button class="btn" type="submit">احفظ</button></form><small>صفر لإيقاف الورد. حدّث التقدم من «خيارات الآية» بعد قراءتها.</small></section><section class="panel"><h2>مواقيت الصلاة</h2><p class="note">حسب طريقة الهيئة المصرية العامة للمساحة. لا نطلب موقع جهازك.</p><label for="city">المدينة</label> <select id="city"><option value="Cairo">القاهرة</option><option value="Banha">بنها</option><option value="Alexandria">الإسكندرية</option></select> ${btn('عرض المواقيت','prayer')}<div id="times" class="note" role="status">اختر المدينة واضغط «عرض المواقيت».</div></section><section class="panel"><h2>عن الموقع</h2><p>صدقة جارية عني وعن كل من ساهم في نشر هذا الخير</p><p>م/ عماد طلعت · <a href="tel:+201554746123"><bdi>01554746123</bdi></a></p><p class="note">تُحفظ إعداداتك ومحفوظاتك على جهازك، من غير حساب. التلاوة والمواقيت تحتاجان للإنترنت.</p></section>
-<section class="panel"><h2>المصادر</h2><ul><li><a href="https://tanzil.net/">Tanzil Project</a> للنص العثماني وفهرسة السور والأجزاء · <a href="https://tanzil.net/docs/text_license">ترخيص النص</a></li><li><a href="https://alquran.cloud/terms-and-conditions">AlQuran Cloud</a> لبث التلاوة بأصوات عدد من القراء (EveryAyah)</li><li><a href="https://mp3quran.net/">mp3quran.net</a> لتلاوة إدريس أبكر</li><li><a href="https://www.hisnmuslim.com/">حصن المسلم</a> (رابط خارجي)</li><li><a href="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.json">Hadith API</a> للأربعين النووية</li><li><a href="https://api.aladhan.com/v1/timingsByCity/12-12-2026?city=Cairo&amp;country=Egypt&amp;method=5">AlAdhan</a> لحساب مواقيت الصلاة</li></ul></section>`;bindSettings();}
+<section class="panel"><h2>أدوات ومكتبة</h2><div class="lib-grid"><a class="lib-card" href="#qibla"><b>القبلة</b><span>بوصلة واتجاه القبلة من موقعك</span></a><a class="lib-card" href="#calendar"><b>التقويم الهجري</b><span>تاريخ اليوم والمناسبات</span></a><a class="lib-card" href="#library"><b>المكتبة</b><span>مراجع ومصادر موثوقة</span></a></div></section><section class="panel"><h2>المصادر</h2><ul><li><a href="https://tanzil.net/">Tanzil Project</a> للنص العثماني وفهرسة السور والأجزاء · <a href="https://tanzil.net/docs/text_license">ترخيص النص</a></li><li><a href="https://alquran.cloud/terms-and-conditions">AlQuran Cloud</a> لبث التلاوة بأصوات عدد من القراء (EveryAyah)</li><li><a href="https://mp3quran.net/">mp3quran.net</a> لتلاوة إدريس أبكر</li><li><a href="https://www.hisnmuslim.com/">حصن المسلم</a> (رابط خارجي)</li><li><a href="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.json">Hadith API</a> للأربعين النووية</li><li><a href="https://api.aladhan.com/v1/timingsByCity/12-12-2026?city=Cairo&amp;country=Egypt&amp;method=5">AlAdhan</a> لحساب مواقيت الصلاة</li></ul></section>`;bindSettings();}
 async function prayers(){const node=$('#times'), form=$('#city'), city=form.value, cityLabel=form.options[form.selectedIndex].textContent, step=++serial;
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());const date=['day','month','year'].map(k=>parts.find(p=>p.type===k).value).join('-');
  node.textContent='جارٍ تحميل المواقيت…';try{const r=await fetch(`https://api.aladhan.com/v1/timingsByCity/${date}?city=${encodeURIComponent(city)}&country=Egypt&method=5`,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();const {data}=await r.json();if(!data?.timings)throw Error();if(step!==serial||!node.isConnected)return;node.innerHTML=`<strong>${esc(cityLabel)} · <bdi>${date}</bdi></strong><div class="prayers">${Object.entries({Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'}).map(([k,v])=>`<div><span>${v}</span><bdi>${esc(data.timings[k])}</bdi></div>`).join('')}</div>`;}catch{if(step===serial&&node.isConnected)node.textContent='تعذّر تحميل المواقيت. تأكد من الاتصال وحاول مرة أخرى.'}}
+
+/* ===== القبلة ===== */
+const KAABA={lat:21.4225,lon:39.8262};
+const QIBLA_HOME={lat:30.4667,lon:31.1833,label:'بنها'};
+const QB={bearing:null,heading:null,hasSensor:false};
+const toRad=d=>d*Math.PI/180,toDeg=r=>r*180/Math.PI;
+function qiblaBearing(lat,lon){const p1=toRad(lat),p2=toRad(KAABA.lat),dl=toRad(KAABA.lon-lon);
+ return (toDeg(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl)))+360)%360;}
+function distanceKm(lat,lon){const R=6371,p1=toRad(lat),p2=toRad(KAABA.lat),dp=p2-p1,dl=toRad(KAABA.lon-lon);
+ const a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));}
+function paintQibla(){const n=$('#qb-needle');if(!n||QB.bearing==null)return;
+ const rot=(QB.bearing-(QB.heading??0)+360)%360;n.style.transform='rotate('+rot+'deg)';}
+function qiblaView(){view.innerHTML=heading('القبلة','اتجاه القبلة من مكانك، بالبوصلة أو بالزاوية')+
+ `<section class="panel qb"><div class="qb-dial"><div class="qb-needle" id="qb-needle"><i></i></div><span class="qb-k">🕋</span><span class="qb-card n">ش</span><span class="qb-card e">ق</span><span class="qb-card s">ج</span><span class="qb-card w">غ</span></div>`+
+ `<p id="qb-deg" class="qb-deg" hidden></p><p id="qb-info" class="note" role="status">اضغط «تشغيل البوصلة» ونحدد موقعك ونحسب اتجاه القبلة.</p>`+
+ `<div class="options"><button type="button" class="btn primary" data-act="qibla-start">تشغيل البوصلة</button></div></section>`+
+ `<section class="panel"><h2>ملاحظات</h2><ul class="note"><li>الحساب من إحداثياتك إلى إحداثيات الكعبة (٢١٫٤٢٢٥ شمالًا، ٣٩٫٨٢٦٢ شرقًا).</li><li>لو رفضت إذن الموقع، بنحسب من بنها كنقطة افتراضية.</li><li>سهم البوصلة بيتحرك مع الجهاز على الموبايل؛ لو الجهاز مافيهوش مستشعر بنعرض الزاوية بس.</li><li>قرب المعادن أو الأجهزة المغناطيسية بيأثر على قراءة البوصلة، فاتأكد من الشمال قبل الاعتماد.</li></ul></section>`;}
+async function startQibla(){const info=$('#qb-info'),deg=$('#qb-deg');
+ if(info)info.textContent='جارٍ تحديد موقعك…';
+ const setFrom=(lat,lon,label,exact)=>{QB.bearing=qiblaBearing(lat,lon);paintQibla();
+  if(deg){deg.hidden=false;deg.textContent='القبلة على '+num(Math.round(QB.bearing))+'° من الشمال · المسافة '+num(distanceKm(lat,lon))+' كم';}
+  if(info)info.textContent=(exact?'موقعك الحالي':'موقع افتراضي: '+label)+' — '+(QB.hasSensor?'لفّ الجهاز لحد ما السهم يبقى فوق.':'الجهاز مابيديش قراءة بوصلة، استخدم الزاوية مع بوصلة خارجية.');};
+ const fallback=()=>setFrom(QIBLA_HOME.lat,QIBLA_HOME.lon,QIBLA_HOME.label,false);
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>setFrom(p.coords.latitude,p.coords.longitude,'',true),fallback,{timeout:8000,maximumAge:60000});
+ else fallback();
+ const onOrient=e=>{let h=null;if(typeof e.webkitCompassHeading==='number'&&!Number.isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.alpha!=null)h=(360-e.alpha)%360;
+  if(h!=null){QB.hasSensor=true;QB.heading=h;paintQibla();}};
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const perm=await DeviceOrientationEvent.requestPermission();if(perm!=='granted'){if(info)info.textContent='لم يتم السماح بالبوصلة. الزاوية محسوبة من موقعك بس.';return;}}
+  addEventListener('deviceorientationabsolute',onOrient,true);addEventListener('deviceorientation',onOrient,true);}catch(e){}}
+/* ===== التقويم الهجري ===== */
+const HIJRI_MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HIJRI_HOLY=[1,7,11,12];
+const HIJRI_EVENTS=[[1,1,'بداية السنة الهجرية'],[1,10,'يوم عاشوراء'],[9,1,'بداية شهر رمضان'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى']];
+const HIJRI_FMT=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+function hijriOf(d){const p=HIJRI_FMT.formatToParts(d);const g=t=>Number(p.find(x=>x.type===t).value);return{m:g('month'),d:g('day'),y:g('year')};}
+function calendarView(){const now=new Date(),t=hijriOf(now);
+ const gfmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const start=new Date(now);let guard=0;
+ while(guard++<40){const h=hijriOf(start);if(h.d===1&&h.m===t.m&&h.y===t.y)break;start.setDate(start.getDate()-1);}
+ const days=[],cur=new Date(start);
+ for(let i=0;i<60;i++){const h=hijriOf(cur);if(h.m!==t.m||h.y!==t.y)break;days.push({d:h.d,date:new Date(cur)});cur.setDate(cur.getDate()+1);}
+ const pad=days.length?days[0].date.getDay():0;
+ const ev=[],c2=new Date(now);
+ for(let i=0;i<420&&ev.length<6;i++){const h=hijriOf(c2);for(const [m,d,n] of HIJRI_EVENTS){if(h.m===m&&h.d===d&&!ev.some(x=>x.n===n))ev.push({n,date:new Date(c2)});}c2.setDate(c2.getDate()+1);}
+ const dfmt=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+ view.innerHTML=heading('التقويم الهجري','حسب تقويم أم القرى')+
+ `<section class="panel"><div class="cal-today"><div><div class="cal-big">${num(t.d)} ${HIJRI_MONTHS[t.m-1]}</div><div class="note">${num(t.y)} هـ</div></div><div class="note">${gfmt.format(now)}</div></div></section>`+
+ `<section class="panel"><h2>${HIJRI_MONTHS[t.m-1]} ${num(t.y)} هـ</h2><div class="cal-grid">${['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${days.map(x=>`<div class="${x.d===t.d?'today':''}">${num(x.d)}</div>`).join('')}</div></section>`+
+ `<section class="panel"><h2>المناسبات الجاية</h2>${ev.map(x=>`<div class="cal-ev"><span>${x.n}</span><bdi class="note">${dfmt.format(x.date)} · ${num(hijriOf(x.date).d)} ${HIJRI_MONTHS[hijriOf(x.date).m-1]}</bdi></div>`).join('')}<p class="note">التواريخ محسوبة بتقويم أم القرى، والبدايات الفعلية بتعتمد على رؤية الهلال.</p></section>`+
+ `<section class="panel"><h2>الأشهر</h2><div class="lib-grid">${HIJRI_MONTHS.map((m,i)=>`<div class="lib-card"><b>${i+1}. ${m}</b><span>${HIJRI_HOLY.includes(i+1)?'من الأشهر الحرم':'شهر هجري'}${i+1===t.m?' · الشهر الحالي':''}</span></div>`).join('')}</div></section>`;}
+/* ===== المكتبة ===== */
+const LIBRARY=[
+ ['Tanzil — نص المصحف','نص القرآن العثماني وفهرس السور والأجزاء، مع صفحة ترخيص استخدام النص.','https://tanzil.net/','قرآن'],
+ ['Quran.com','قراءة القرآن بخطوط المصحف مع التفاسير والترجمات والتلاوات.','https://quran.com/','قرآن'],
+ ['مجمع الملك فهد لطباعة المصحف الشريف','الجهة الرسمية لطباعة مصحف المدينة، ومنها إصدارات المصحف الرقمية.','https://qurancomplex.gov.sa/','قرآن'],
+ ['المكتبة الصوتية mp3quran','تلاوات كاملة لعشرات القراء بجودات مختلفة.','https://mp3quran.net/','تلاوة'],
+ ['Sunnah.com — الكتب التسعة','صحيح البخاري ومسلم والسنن والمسانيد، مع البحث بالعربية والإنجليزية.','https://sunnah.com/','حديث'],
+ ['حصن المسلم','أذكار اليوم والليلة من كتاب «حصن المسلم» للقحطاني.','https://www.hisnmuslim.com/','أذكار'],
+ ['المكتبة الشاملة','آلاف الكتب في التفسير والحديث والفقه واللغة، للقراءة والبحث.','https://shamela.ws/','كتب'],
+ ['دار الإسلام','كتب ومواد دعوية بعدة لغات، مع نسخ PDF قابلة للتحميل.','https://islamhouse.com/ar/','كتب'],
+ ['شبكة الألوكة','مقالات وبحوث وعلوم شرعية ولغوية.','https://www.alukah.net/','بحوث'],
+ ['AlAdhan','حساب مواقيت الصلاة والتقويم الهجري لمدن العالم.','https://aladhan.com/','مواقيت']];
+function libraryView(){view.innerHTML=heading('المكتبة','مراجع ومصادر موثوقة — كل رابط بيوصل لصاحبه')+
+ `<section class="panel"><div class="lib-grid">${LIBRARY.map(([n,d,u,tag])=>`<a class="lib-card" href="${u}" target="_blank" rel="noopener"><span class="lib-tag">${tag}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div></section>`+
+ `<p class="note">الروابط لمواقع أصحابها، والمحتوى مسؤولية كل موقع. إيلاف بتعرض الروابط بس ومش بتنشر نص من غير مصدره.</p>`;}
 function render(){detachReader();[route,currentPart='',third='']=location.hash.slice(1).split('/');route=route||'quran';if(route==='main')return;
- const main=Object.hasOwn(labels,route)?route:'quran';nav.innerHTML=Object.entries(labels).map(([k,[v,i]])=>`<a href="#${k}"${k===main?' aria-current="page"':''}>${icon(i)}${v}</a>`).join('');
- window.scrollTo(0,0);({quran:home,surah:reader,juz,search,saved,adhkar,tasbih,hadith,page:pageView,more}[route]??home)();}
+ const main=['qibla','calendar','library'].includes(route)?'more':(Object.hasOwn(labels,route)?route:'quran');nav.innerHTML=Object.entries(labels).map(([k,[v,i]])=>`<a href="#${k}"${k===main?' aria-current="page"':''}>${icon(i)}${v}</a>`).join('');
+ window.scrollTo(0,0);({quran:home,surah:reader,juz,search,saved,adhkar,tasbih,hadith,page:pageView,more,qibla:qiblaView,calendar:calendarView,library:libraryView}[route]??home)();}
 function highlight(){document.querySelectorAll('.ay.is-playing').forEach(x=>x.classList.remove('is-playing'));const pair=byId.get(activeId);if(route==='surah'&&pair&&Number(currentPart)===pair[0][0]){const el=$('#v'+pair[1][1]);el?.classList.add('is-playing');el?.scrollIntoView({block:'nearest',behavior:'instant'});}}
 function playNext(id){patchShell();const pair=byId.get(id);if(!pair)return;const [s,a]=pair;const kind=reciterKind();activeId=kind==='v'?id:s[3][0][0];$('#track').textContent=kind==='v'?`${s[1]} · آية ${num(a[1])} · ${reciterName()}`:`${s[1]} · ${reciterName()}`;$('#player').hidden=false;document.body.classList.add('playing');audio.src=kind==='v'?`https://cdn.islamic.network/quran/audio/128/${reciter()}/${id}.mp3`:`${reciterFull()}${String(s[0]).padStart(3,'0')}.mp3`;audio.play().catch(()=>{});highlight();}
 audio.addEventListener('ended',()=>{if(queue.length)playNext(queue.shift());else{activeId=0;highlight();}});
@@ -129,7 +218,7 @@ view.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
  if(act==='ward'&&pair)addWard(n);
  if(act==='image'&&pair)openCard(pair);
  if(act==='tafsir'&&pair)openTafsir(pair[0],pair[1]);
- if(act==='dl-all'){downloadAll(b);return;} if(act==='pg'){const np=pageOf(currentPart)+Number(param);if(np>=1&&np<=604)location.hash='#page/'+np;return;} if(act==='reciter-dialog')openReciterDialog();
+ if(act==='dl-all'){downloadAll(b);return;} if(act==='qibla-start'){startQibla();return;} if(act==='pg'){const np=pageOf(currentPart)+Number(param);if(np>=1&&np<=604)location.hash='#page/'+np;return;} if(act==='reciter-dialog')openReciterDialog();
  if(act==='ay-close')closeAyBar();
  if(act==='save'&&pair){const a=get('saved',[]), on=a.includes(n);if(!set('saved',on?a.filter(x=>x!==n):[n,...a]))return toast('تعذّر الحفظ على هذا المتصفح.');$('#v'+pair[1][1])?.classList.toggle('is-saved',!on);if(route==='saved')saved();else b.textContent=on?'حفظ الآية':'إلغاء الحفظ';toast(on?'أُزيلت من المحفوظات.':'تم حفظ الآية.');}
  if(act==='copy'&&pair){try{await navigator.clipboard.writeText(pair[1][3]+' ﴿'+pair[0][1]+': '+num(pair[1][1])+'﴾');toast('تم نسخ الآية.');}catch{toast('تعذّر النسخ التلقائي. يمكنك تحديد نص الآية ونسخه.');}}
