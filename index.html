@@ -120,16 +120,16 @@ function fitLines(box,fam){
  const RATIO=0.64;
  const maxW=Math.min(window.innerWidth-16,760);
  const contW=(fig&&fig.parentElement)?fig.parentElement.clientWidth:maxW;
- const w=Math.max(200,Math.min(maxW,contW));
+ const w=Math.max(200,Math.min(maxW,window.innerWidth-16));
  const h=Math.max(240,Math.min(pageH,Math.round(w/RATIO*1.35)));
- if(fig){fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
+ if(fig){const wrap=fig.parentElement;if(wrap){wrap.style.width='100vw';wrap.style.marginInline='0';wrap.style.paddingInline='0';wrap.style.maxWidth='none';}fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
  if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
  const headEl=sheet?sheet.querySelector('.mp-head'):null;
  const footEl=sheet?sheet.querySelector('.mp-foot'):null;
  const headH=headEl?headEl.getBoundingClientRect().height:18;
  const footH=footEl?footEl.getBoundingClientRect().height:18;
- const padV=Math.max(8,Math.round(h*0.03));
- const availH=Math.max(80,h-headH-footH-2*padV-6);
+ const padV=Math.max(10,Math.round(h*0.045));
+ const availH=Math.max(80,h-headH-footH-2*padV-10);
  const innerW=Math.max(80,(box.clientWidth||w)-4);
  const LH_K=1.30;
  const measure=()=>{let mx=0;els.forEach(el=>{try{const rg=document.createRange();rg.selectNodeContents(el);const rw=rg.getBoundingClientRect().width;if(rw>mx)mx=rw;}catch(e){}});return mx;};
@@ -138,7 +138,7 @@ function fitLines(box,fam){
  const h0=els.length*10*LH_K;
  const scale=Math.min(w0?innerW/w0:1, availH/h0);
  const fs=Math.max(8,Math.min(60,10*scale));
- const lh=Math.max(fs*LH_K,availH/els.length);
+ const lh=availH/els.length;
  els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';el.style.lineHeight=lh.toFixed(2)+'px';});
 }
 
