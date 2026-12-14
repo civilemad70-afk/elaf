@@ -125,7 +125,7 @@ function fitLines(box,fam){
  els.forEach(el=>{el.style.fontFamily="'"+fam+"'";el.style.fontSize='10px';el.style.lineHeight='1';});
  const innerW=box.clientWidth||w;
  let fs=10;
- for(let it=0;it<4;it++){const mx=measure();if(!mx)break;fs=fs*((innerW-4)/mx);els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';});}
+ for(let it=0;it<4;it++){const mx=measure();if(!mx)break;fs=fs*((innerW-26)/mx);els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';});}
  const byH=(h-52)/els.length;
  const lh=Math.max(fs*1.35,Math.min(fs*2.6,byH));
  els.forEach(el=>{el.style.lineHeight=lh.toFixed(2)+'px';});
