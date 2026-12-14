@@ -191,14 +191,14 @@ async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52
  x.fillStyle='#123D32';x.textBaseline='middle';x.fillText(sname,W/2,124);
  // ayah
  x.textBaseline='alphabetic';x.font='500 52px "Amiri Quran",Amiri,serif';x.fillStyle='#17231D';
- let y=300;ayLines.forEach((ln,i)=>{x.fillText(ln,W/2,y+i*88);});
+ let y=300;ayLines.forEach((ln,i)=>{x.fillText(ln,W/2,y+i*88,W-pad*2-30);});
  const lastY=y+(ayLines.length-1)*88;
  x.font='600 34px Tajawal,system-ui,sans-serif';x.fillStyle='#8a6f3c';x.fillText('﴿'+num(a[1])+'﴾',W/2,lastY+58);
  // tafsir box
  let by=lastY+110;
  if(tfLines.length){const bh=100+hTf+48;x.fillStyle='#FFFDF6';x.strokeStyle='#E5D8B8';x.lineWidth=2;x.beginPath();x.roundRect(pad,by,W-pad*2,bh,22);x.fill();x.stroke();
   x.font='700 32px Tajawal,system-ui,sans-serif';x.fillStyle='#123D32';x.fillText('التفسير الميسر',W/2,by+52);
-  x.font='400 30px Tajawal,system-ui,sans-serif';x.fillStyle='#3A4A42';x.textAlign='right';tfLines.forEach((ln,i)=>x.fillText(ln,W-pad-28,by+108+i*50));x.textAlign='center';by+=bh+40;}
+  x.font='400 30px Tajawal,system-ui,sans-serif';x.fillStyle='#3A4A42';x.textAlign='right';tfLines.forEach((ln,i)=>x.fillText(ln,W-pad-28,by+108+i*50,W-pad*2-56));x.textAlign='center';by+=bh+40;}
  // footer
  x.strokeStyle='#C5A46D';x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-160,by+6);x.lineTo(W/2+160,by+6);x.stroke();
  x.font='600 28px Tajawal,system-ui,sans-serif';x.fillStyle='#8a6f3c';x.fillText('صدقة جارية — عماد طلعت',W/2,by+56);
