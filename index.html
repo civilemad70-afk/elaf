@@ -197,6 +197,9 @@ async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52
  let fam=null,glyLines=[],gfs=0,gh=0;
  if(g){try{fam=await pageFont(g.page);await document.fonts.load('40px '+fam);mc.font='100px '+fam;mc.direction='rtl';
   const ws=g.code.split(' ');let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(cur&&mc.measureText(t).width>maxW){glyLines.push(cur);cur=w}else cur=t}if(cur)glyLines.push(cur);
+  for(let gd=0;gd<6&&glyLines.length>1;gd++){const li=glyLines.length-1,last=glyLines[li],prev=glyLines[li-1];
+   if(mc.measureText(last).width>=maxW*0.55)break;const pt=prev.split(' ');if(pt.length<3)break;
+   const mv=pt.pop();glyLines[li-1]=pt.join(' ');glyLines[li]=mv+' '+last;}
   const widest=Math.max.apply(null,glyLines.map(l=>mc.measureText(l).width));gfs=Math.min(100*maxW/widest,94);gh=Math.round(gfs*1.95);}catch(e){glyLines=[];fam=null;}}
  mc.font='600 74px "Amiri Quran",Amiri,serif';const ayLines=glyLines.length?[]:wrapText(mc,a[3],maxW);
  const ayH=glyLines.length?glyLines.length*gh:ayLines.length*146;
