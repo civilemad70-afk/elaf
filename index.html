@@ -146,7 +146,7 @@ function fitLines(box,fam){
  els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';el.style.lineHeight=lh.toFixed(2)+'px';});
  const ap=$('.mp-arrow.prev'),an=$('.mp-arrow.next');
  if(ap&&an){const ay=Math.round((sheet.getBoundingClientRect().top-sheet.getBoundingClientRect().top)+h/2-20);
-  [ap,an].forEach(b=>{b.style.position='absolute';b.style.top=Math.round(h/2-20)+'px';b.style.margin='0';});}
+  [ap,an].forEach(b=>{b.style.position='absolute';b.style.top=Math.round(h/2-17)+'px';b.style.width='34px';b.style.height='34px';b.style.margin='0';b.style.zIndex='9';b.style.background='rgba(255,253,246,0.93)';b.style.borderRadius='50%';});ap.style.left='auto';ap.style.right='8px';an.style.right='auto';an.style.left='8px';}
 }
 
 function refitPage(){const box=$('#mp-lines');if(!box)return;const el=box.querySelector('.mp-line');const fam=el?el.style.fontFamily.replace(/['"]/g,''):('QCF'+MP_PAGE);fitLines(box,fam);}
