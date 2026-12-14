@@ -119,7 +119,8 @@ function fitLines(box,fam){
  const availH=Math.max(260,(window.innerHeight+window.scrollY)-top-navH-plH-capH-6);
  const RATIO=0.64;
  const maxW=Math.min(window.innerWidth-16,760);
- const w=Math.max(200,Math.min(maxW,availH*RATIO));
+ const contW=(fig&&fig.parentElement)?fig.parentElement.clientWidth:maxW;
+ const w=Math.max(200,Math.min(maxW,contW,availH*RATIO));
  const h=Math.round(w/RATIO);
  if(fig){fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';}
  if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
@@ -127,7 +128,7 @@ function fitLines(box,fam){
  els.forEach(el=>{el.style.fontFamily="'"+fam+"'";el.style.fontSize='10px';el.style.lineHeight='1';});
  const innerW=box.clientWidth||w;
  let fs=10;
- for(let it=0;it<4;it++){const mx=measure();if(!mx)break;fs=fs*((innerW-26)/mx);els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';});}
+ for(let it=0;it<4;it++){const mx=measure();if(!mx)break;fs=fs*((innerW-14)/mx);els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';});}
  const byH=(h-52)/els.length;
  const lh=Math.max(fs*1.35,Math.min(fs*2.6,byH));
  els.forEach(el=>{el.style.lineHeight=lh.toFixed(2)+'px';});
