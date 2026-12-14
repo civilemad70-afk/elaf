@@ -110,7 +110,7 @@ async function drawPage(p){const seen=new Set();const box=$('#mp-lines');if(!box
  const first=(d.l.find(l=>l.length)||[])[0];const sn=first?Number(first[0].split(':')[0]):0;const snEl=$('#mp-sname');if(snEl&&surahs[sn-1])snEl.textContent=surahs[sn-1][1];
  fitLines(box,fam);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(MP_PAGE===p&&$('#mp-lines'))fitLines(box,fam);});
- setTimeout(()=>{if(MP_PAGE===p&&$('#mp-lines'))fitLines(box,fam);},450);}
+ [400,900,1600].forEach(t=>setTimeout(()=>{if(MP_PAGE===p&&$('#mp-lines'))fitLines(box,fam);},t));}
 function fitLines(box,fam){
  const sheet=box.closest('.mp-sheet');
  const els=[...box.querySelectorAll('.mp-line')];
@@ -150,6 +150,9 @@ function fitLines(box,fam){
  const fs=Math.max(8,Math.min(60,10*scale));
  const lh=availH/els.length;
  els.forEach(el=>{el.style.fontSize=fs.toFixed(2)+'px';el.style.lineHeight=lh.toFixed(2)+'px';});
+ const ap=$('.mp-arrow.prev'),an=$('.mp-arrow.next');
+ if(ap&&an){const ay=Math.round((sheet.getBoundingClientRect().top-sheet.getBoundingClientRect().top)+h/2-20);
+  [ap,an].forEach(b=>{b.style.position='absolute';b.style.top=Math.round(h/2-20)+'px';b.style.margin='0';});}
 }
 
 function refitPage(){const box=$('#mp-lines');if(!box)return;const el=box.querySelector('.mp-line');const fam=el?el.style.fontFamily.replace(/['"]/g,''):('QCF'+MP_PAGE);fitLines(box,fam);}
