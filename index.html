@@ -216,12 +216,7 @@ async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52
  x.font='600 54px "Amiri Quran",Amiri,serif';const sname='سورة '+s[1];const tw=x.measureText(sname).width;
  x.fillStyle='#FBF5E6';x.beginPath();x.roundRect(W/2-tw/2-46,118-52,tw+92,104,18);x.fill();x.strokeStyle='#C5A46D';x.lineWidth=2;x.stroke();
  x.fillStyle='#123D32';x.textBaseline='middle';x.fillText(sname,W/2,122);x.textBaseline='alphabetic';
- if(glyLines.length){x.font=gfs+'px '+fam;x.fillStyle='#17231D';x.textAlign='center';x.direction='rtl';
-  glyLines.forEach((l,i)=>{const base=y0+Math.round(gfs*0.95)+i*gh;const toks=l.split(' ');
-   if(i===glyLines.length-1&&toks.length>1){const tw=toks.map(t=>mc.measureText(t).width);const tot=tw.reduce((a,b)=>a+b,0);const gaps=toks.length-1;
-    let gap=(tot<maxW*0.88)?(maxW-tot)/gaps:0;gap=Math.min(gap,maxW*0.13);if(gap<1)gap=0;
-    let right=W/2+(tot+gap*gaps)/2;toks.forEach((t,k)=>{x.fillText(t,right-tw[k]/2,base);right-=tw[k]+gap;});}
-   else x.fillText(l,W/2,base);});}
+ if(glyLines.length){x.font=gfs+'px '+fam;x.fillStyle='#17231D';x.textAlign='center';x.direction='rtl';glyLines.forEach((l,i)=>x.fillText(l,W/2,y0+Math.round(gfs*0.95)+i*gh));}
  else{x.font='500 74px "Amiri Quran",Amiri,serif';x.fillStyle='#17231D';ayLines.forEach((l,i)=>x.fillText(l,W/2,y0+74+i*146,maxW));}
  const lastY=y0+ayH;
  if(!glyLines.length){const cy=lastY+6,R=36;x.save();x.strokeStyle='#C5A46D';x.lineWidth=3;x.fillStyle='#FBF5E6';x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.fill();x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(W/2,cy,R-7,0,Math.PI*2);x.stroke();
