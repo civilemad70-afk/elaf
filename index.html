@@ -213,13 +213,13 @@ async function buildCard(s,a){try{await Promise.all([document.fonts.load('600 52
  x.font='600 54px "Amiri Quran",Amiri,serif';const sname='سورة '+s[1];const tw=x.measureText(sname).width;
  x.fillStyle='#FBF5E6';x.beginPath();x.roundRect(W/2-tw/2-46,118-52,tw+92,104,18);x.fill();x.strokeStyle='#C5A46D';x.lineWidth=2;x.stroke();
  x.fillStyle='#123D32';x.textBaseline='middle';x.fillText(sname,W/2,122);x.textBaseline='alphabetic';
- if(glyLines.length){x.font=gfs+'px '+fam;x.fillStyle='#17231D';x.textAlign='center';x.direction='rtl';glyLines.forEach((l,i)=>x.fillText(l,W/2,y0+Math.round(gfs*0.95)+i*gh));}
+ if(glyLines.length){x.font=gfs+'px '+fam;x.fillStyle='#17231D';x.textAlign='center';x.direction='rtl';glyLines.forEach((l,i)=>{const base=y0+Math.round(gfs*0.95)+i*gh;const ww=mc.measureText(l).width;const sp=(l.match(/ /g)||[]).length;x.wordSpacing=(i===glyLines.length-1&&sp>=2&&ww<maxW*0.82)?Math.round((maxW-ww)/sp)+'px':'0px';x.fillText(l,W/2,base);});x.wordSpacing='0px';}
  else{x.font='500 74px "Amiri Quran",Amiri,serif';x.fillStyle='#17231D';ayLines.forEach((l,i)=>x.fillText(l,W/2,y0+74+i*146,maxW));}
  const lastY=y0+ayH;
  if(!glyLines.length){const cy=lastY+6,R=36;x.save();x.strokeStyle='#C5A46D';x.lineWidth=3;x.fillStyle='#FBF5E6';x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.fill();x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(W/2,cy,R-7,0,Math.PI*2);x.stroke();
   for(let k=0;k<8;k++){const ang=k*Math.PI/4;x.beginPath();x.arc(W/2+Math.cos(ang)*(R-4),cy+Math.sin(ang)*(R-4),3,0,Math.PI*2);x.fillStyle='#C5A46D';x.fill();}
   x.font='600 30px Tajawal,system-ui,sans-serif';x.fillStyle='#8a6f3c';x.textAlign='center';x.textBaseline='middle';x.fillText(num(a[1]),W/2,cy+1);x.textBaseline='alphabetic';x.restore();}
- let by=lastY+30;
+ let by=lastY+30-(glyLines.length?Math.round(gfs*0.75):0);
  if(tfLines.length){x.fillStyle='#FFFDF6';x.strokeStyle='#E5D8B8';x.lineWidth=2;x.beginPath();x.roundRect(pad,by,W-pad*2,tfH,22);x.fill();x.stroke();
   x.textAlign='center';x.font='700 32px Tajawal,system-ui,sans-serif';x.fillStyle='#123D32';x.fillText('التفسير الميسر',W/2,by+56);
   x.font='400 30px Tajawal,system-ui,sans-serif';x.fillStyle='#3A4A42';x.textAlign='right';tfLines.forEach((l,i)=>x.fillText(l,W-pad-28,by+108+i*50,maxW-56));x.textAlign='center';by+=tfH+40;}
