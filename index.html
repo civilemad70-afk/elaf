@@ -131,7 +131,7 @@ function fitLines(box,fam){
  const h=Math.max(240,pageH);
  if(fig){fig.style.width=w+'px';fig.style.maxWidth='none';fig.style.marginInline='auto';fig.style.transform='translateX(0px)';
   const curS=sheet.getBoundingClientRect().left;const want=Math.max(0,(window.innerWidth-w)/2);fig.style.transform='translateX('+Math.round(want-curS)+'px)';}
- if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
+ if(sheet){sheet.style.boxSizing='border-box';sheet.style.maxWidth='none';sheet.style.maxHeight='none';sheet.style.width=w+'px';sheet.style.height=h+'px';}
  const headEl=sheet?sheet.querySelector('.mp-head'):null;
  const footEl=sheet?sheet.querySelector('.mp-foot'):null;
  const headH=headEl?headEl.getBoundingClientRect().height:18;
